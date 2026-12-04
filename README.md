@@ -52,7 +52,7 @@ The UI animates the king to its real landing square, and the panel shows the sta
 
 ## Verification
 
-- **Automated (`npm test`, 141 tests):**
+- **Automated (`npm test`, 147 tests):**
   - Chess960 (`tests/chess960.test.ts`, 36 tests):
     - **Numbering:** Scharnagl numbering (518 = RNBQKBNR, 0 = BBQNNRKR, 959 = RKRNNQBB). All 960 starts are different and valid, and a new game is mirrored with full rights.
     - **Standard start:** position 518 gives standard perft counts.
@@ -71,9 +71,17 @@ The UI animates the king to its real landing square, and the panel shows the sta
 
 - **Polish pass (2026-12-04):**
   - An AI play-tester (Claude Haiku) found that `?position=N` was dropped when you opened the home URL and then started a game. The position is now remembered from page load.
-  - The bot tests' shuffled-start helper kept the "draw" status of the bare-kings FEN it builds on, so those games never actually played. It is fixed: the games now play, castle at least once, and a new test shows Hard (depth 3) ahead of Easy in at least 3 of 4 games.
+  - The bot tests' shuffled-start helper kept the "draw" status of the bare-kings FEN it builds on, so those games never actually played. It is fixed: the games now play (at fixed search depths, so the result doesn't depend on machine speed; castling has its own tests), and a new test shows Hard (depth 3) ahead of Easy in at least 3 of 4 games.
   - The game-over dialog labels its totals as material.
   - Phone check (360x740 and 390x844): no horizontal overflow, and the board and status fit on screen.
+
+- **Polish pass 2 (2026-12-04): move list, undo, rules, sound and animation.**
+  - Earlier moves in the move list are buttons that go back to that position (against a bot, to the start of your turn).
+  - Undo and going back now feed a **Redo** button. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes, and `?` opens the rules.
+  - The rules open automatically the first time a device starts a game.
+  - New sounds for a game starting and for undo. A ring bursts from the square of a capture, the newest move pops into the list, and moves within one turn are spaced apart.
+  - `src/ui/timeline.ts` holds the undo/redo/go-back logic as pure functions, with 6 tests in `tests/timeline.test.ts`.
+  - A headless browser check of the built app passed with no console errors. It covered the first-game rules overlay (shown once only), Ctrl+Z, Ctrl+Y, the Redo button, clicking an earlier move, `?`, and Undo/Redo against the bot.
 
 ## Known limitations
 
