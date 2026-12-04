@@ -2,7 +2,7 @@
 
 Fischer Random Chess: every game starts from one of 960 shuffled back ranks, mirrored for both sides, so you play chess instead of opening theory. Castling still works, from any setup.
 
-**Live:** https://chess-960.vercel.app
+**Live:** https://chess-960-foundry.vercel.app
 
 **Status:** Playable v1.0 (2026-12-03): all 960 starts, full Chess960 castling, a bot at three strengths, pass-and-play and offline install.
 
@@ -15,7 +15,7 @@ Fischer Random Chess: every game starts from one of 960 shuffled back ranks, mir
 3. **To castle, tap your king, then the rook** you want to castle with. Kingside (O-O), the king lands on g1 and the rook on f1. Queenside (O-O-O), the king lands on c1 and the rook on d1 (g8/f8 and c8/d8 for Black). Sometimes only one of them moves.
 4. You can castle if neither piece has moved, everything between them and their landing squares is empty, and the king isn't in check, doesn't cross an attacked square and doesn't land in check.
 
-Open a specific start with `?position=N` in the address, for example https://chess-960.vercel.app/?position=518 (standard chess) or `?position=0` (BBQNNRKR).
+Open a specific start with `?position=N` in the address, for example https://chess-960-foundry.vercel.app/?position=518 (standard chess) or `?position=0` (BBQNNRKR).
 
 ## What it is
 
@@ -58,7 +58,13 @@ The UI animates the king to its real landing square, and the panel shows the sta
     - **Perft:** seven positions from the Chess Programming Wiki's Chess960 perft table match the published node counts, to depth 3 for all and depth 4 for two (326,672 and 824,055 nodes).
     - **Bot:** legal bot-vs-bot games from shuffled starts, with state that stays plain JSON, and a mate in one.
   - The starter's standard perft, rules and bot suites still pass.
-- **Browser:** a headless Playwright run opened `?position=96`, developed the f1 knight, tapped king g1 then rook h1, and got the rook on f1, the king on g1 and `O-O` in the log, with no console errors. AI_PLAYTEST_PLACEHOLDER
+- **Browser:** a headless Playwright run opened `?position=96`, developed the f1 knight, tapped king g1 then rook h1, and got the rook on f1, the king on g1 and `O-O` in the log, with no console errors.
+- **AI browser tester (Claude Haiku), live site:**
+  - The rules card and credit are present.
+  - Three fresh games gave three different valid shuffles (#188, #324, #515), each mirrored for Black with normal pawns. `?position=518` gave the standard setup.
+  - The king-onto-rook castle worked at position 96.
+  - 15 moves against the Easy bot all got replies.
+  - No console errors and no bugs found.
 - **Not tested:** real phones (emulated only), sound on real speakers, installing the app on iOS.
 
 ## Known limitations
