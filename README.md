@@ -52,7 +52,7 @@ The UI animates the king to its real landing square, and the panel shows the sta
 
 ## Verification
 
-- **Automated (`npm test`, 147 tests):**
+- **Automated (`npm test`, 149 tests):**
   - Chess960 (`tests/chess960.test.ts`, 36 tests):
     - **Numbering:** Scharnagl numbering (518 = RNBQKBNR, 0 = BBQNNRKR, 959 = RKRNNQBB). All 960 starts are different and valid, and a new game is mirrored with full rights.
     - **Standard start:** position 518 gives standard perft counts.
@@ -94,11 +94,19 @@ The UI animates the king to its real landing square, and the panel shows the sta
     - the key handler ignores key events that don't come from an element;
     - Shift+/ also opens the rules.
 
+## Timed games (clock pass)
+
+- **Chess clocks.** Pick a clock on the home screen: Off, 3+2, 5+3 or 10+5 (minutes each, plus seconds added per turn). The choice is remembered on this device and used for new Pass & Play and bot games.
+- Each player bar shows its side's time. The clock of the side to move runs from the first move, and finishing a turn adds the increment. It pauses while the rules, a dialog or the promotion picker is open. Under 20 seconds it turns red, and under 10 it shows tenths.
+- Running out of time loses the game. Undo, Redo and going back to a move are locked after a timeout. Undo during a game does not refund time.
+- A reload or closing the tab mid-game keeps both clocks.
+- Verified by a headless check of the built app (picker, increment, reload, flag, Off) and `tests/clock.test.ts`.
+
 ## Known limitations
 
 - No position picker in the UI. Use `?position=N` instead.
 - The bot uses standard piece-square tables, which suit the standard setup better than odd ones. It still plays sound chess, but its opening play is generic.
-- No online multiplayer, clocks or PGN export.
+- No online multiplayer or PGN export. A timeout always wins for the other side, even when they could not checkmate.
 
 ## Story
 
