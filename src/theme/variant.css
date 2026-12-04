@@ -1,0 +1,42 @@
+/* Chess 960 (classes from src/variant/ui.tsx). */
+.c960-panel {
+  display: grid;
+  gap: 6px;
+  font-size: 0.84rem;
+}
+
+.c960-panel p {
+  margin: 0;
+}
+
+.c960-position {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.c960-label {
+  color: var(--text-soft);
+}
+
+.c960-rank {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: auto;
+}
+
+.c960-rank span {
+  display: grid;
+  width: 1.55em;
+  height: 1.55em;
+  place-items: center;
+  font: 700 0.78rem / 1 var(--font-display);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--ink-3);
+}
+
+.c960-hint {
+  color: var(--text-soft);
+}
