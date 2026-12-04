@@ -4,6 +4,8 @@ Fischer Random Chess: every game starts from one of 960 shuffled back ranks, mir
 
 **Live:** https://chess-960-foundry.vercel.app
 
+**Mirror:** https://zach-shirley.github.io/chess-960/ (GitHub Pages, built by `.github/workflows/pages.yml` on every push to `main`)
+
 **Status:** Playable v1.0 (2026-12-03): all 960 starts, full Chess960 castling, a bot at three strengths, pass-and-play and offline install.
 
 ![Start position #96 (BBQNRNKR) right after White castles kingside: the king stays on g1 and the rook jumps to f1](docs/screenshots/game.jpg)
@@ -50,7 +52,7 @@ The UI animates the king to its real landing square, and the panel shows the sta
 
 ## Verification
 
-- **Automated (`npm test`, 140 tests):**
+- **Automated (`npm test`, 141 tests):**
   - Chess960 (`tests/chess960.test.ts`, 36 tests):
     - **Numbering:** Scharnagl numbering (518 = RNBQKBNR, 0 = BBQNNRKR, 959 = RKRNNQBB). All 960 starts are different and valid, and a new game is mirrored with full rights.
     - **Standard start:** position 518 gives standard perft counts.
@@ -66,6 +68,12 @@ The UI animates the king to its real landing square, and the panel shows the sta
   - 15 moves against the Easy bot all got replies.
   - No console errors and no bugs found.
 - **Not tested:** real phones (emulated only), sound on real speakers, installing the app on iOS.
+
+- **Polish pass (2026-12-04):**
+  - An AI play-tester (Claude Haiku) found that `?position=N` was dropped when you opened the home URL and then started a game. The position is now remembered from page load.
+  - The bot tests' shuffled-start helper kept the "draw" status of the bare-kings FEN it builds on, so those games never actually played. It is fixed: the games now play, castle at least once, and a new test shows Hard (depth 3) ahead of Easy in at least 3 of 4 games.
+  - The game-over dialog labels its totals as material.
+  - Phone check (360x740 and 390x844): no horizontal overflow, and the board and status fit on screen.
 
 ## Known limitations
 

@@ -100,8 +100,13 @@ export function randomPosition(): number {
 }
 
 // "?position=518" in the page address picks a start position (for sharing a setup).
+// The address the app was opened with: navigating from the home screen to a game drops the query
+// string, so ?position=N on the home URL is remembered from page load.
+const LOAD_SEARCH = (globalThis as { location?: { search?: string } }).location?.search ?? "";
+
 export function requestedPosition(): number | null {
-  const search = (globalThis as { location?: { search?: string } }).location?.search;
+  const current = (globalThis as { location?: { search?: string } }).location?.search;
+  const search = current && current.includes("position=") ? current : LOAD_SEARCH;
   if (!search) return null;
   const value = new URLSearchParams(search).get("position");
   if (value === null || !/^\d{1,3}$/.test(value)) return null;

@@ -13,7 +13,12 @@ function load(fen: string): GameState<Chess960Extra> {
   fields[2] = "-";
   return applyShredderCastling(engine.fromFen(fields.join(" ")) as GameState<Chess960Extra>, castling);
 }
-const start = (n: number) => chess960Start(engine.fromFen("8/8/8/8/8/8/8/K6k w - - 0 1") as GameState<Chess960Extra>, n);
+// A fresh game from start position n (status and repetition count brought up to date: the
+// bare-kings FEN it is built on would otherwise still read as a draw).
+function start(n: number): GameState<Chess960Extra> {
+  const state = chess960Start(engine.fromFen("8/8/8/8/8/8/8/K6k w - - 0 1") as GameState<Chess960Extra>, n);
+  return { ...state, positionCounts: { [engine.std.positionKey(state)]: 1 }, status: { phase: "playing", check: false, message: "White to move" } };
+}
 const ids = (state: GameState) => engine.legalMoves(state).map((move) => move.id);
 
 function seeded(seed: number) {
@@ -164,10 +169,31 @@ describe("bot", () => {
         state = engine.apply(state, id!);
         if (state.moveLog.at(-1)?.notation.startsWith("O-O")) castled += 1;
       }
+      expect(state.ply).toBeGreaterThan(10);
       expect(JSON.parse(JSON.stringify(state))).toEqual(state);
     }
-    expect(castled).toBeGreaterThanOrEqual(0);
+    expect(castled).toBeGreaterThanOrEqual(1);
   }, 120000);
+
+  it("Hard is clearly stronger than Easy from shuffled starts", () => {
+    // Each game: Hard (depth 3) against Easy, scored by result, or by material after 80 plies.
+    let hardAhead = 0;
+    for (const n of [7, 212, 518, 777]) {
+      const random = seeded(n);
+      const hard = n % 2 ? "white" : "black";
+      let state: GameState = start(n);
+      while (state.status.phase === "playing" && state.ply < 80) {
+        const strong = state.currentPlayer === hard;
+        const id = chooseBotMove(engine, state, strong ? "hard" : "easy", strong ? { random, maxDepth: 3, timeLimitMs: 10_000 } : { random });
+        state = engine.apply(state, id!);
+      }
+      let material = 0;
+      for (const piece of state.board.flat()) if (piece && piece.kind !== "king") material += (piece.player === hard ? 1 : -1) * engine.pieceValue(piece.kind);
+      const won = state.status.phase === "won" && state.status.winner === hard;
+      if (won || (state.status.phase === "playing" && material >= 300)) hardAhead += 1;
+    }
+    expect(hardAhead).toBeGreaterThanOrEqual(3);
+  }, 300000);
 
   it("finds mate in one from a shuffled position", () => {
     const state = load("6k1/5ppp/8/8/8/8/8/1K1R4 w - - 0 1");
