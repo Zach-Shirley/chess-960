@@ -114,3 +114,19 @@
   color: #ff9a9a;
   font-weight: 600;
 }
+
+/* Phones: keep the start position row on one line. */
+@media (max-width: 420px) {
+  .position-pick {
+    gap: 6px;
+  }
+
+  .position-pick > button,
+  .position-number {
+    padding: 0 9px;
+  }
+
+  .position-number input {
+    width: 3.2em;
+  }
+}
