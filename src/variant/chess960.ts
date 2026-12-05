@@ -104,10 +104,34 @@ export function randomPosition(): number {
 // string, so ?position=N on the home URL is remembered from page load.
 const LOAD_SEARCH = (globalThis as { location?: { search?: string } }).location?.search ?? "";
 
+// A start position picked on the home screen (null: shuffle every game). Kept on this device.
+const PICK_KEY = "chess960:start-position";
+
+export function pickedPosition(): number | null {
+  try {
+    const value = localStorage.getItem(PICK_KEY);
+    if (value === null || !/^\d{1,3}$/.test(value)) return null;
+    const n = Number(value);
+    return n <= 959 ? n : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setPickedPosition(n: number | null) {
+  try {
+    if (n === null) localStorage.removeItem(PICK_KEY);
+    else localStorage.setItem(PICK_KEY, String(n));
+  } catch {
+    // Not kept; new games shuffle.
+  }
+}
+
+// An address with ?position=N wins over the home-screen pick.
 export function requestedPosition(): number | null {
   const current = (globalThis as { location?: { search?: string } }).location?.search;
   const search = current && current.includes("position=") ? current : LOAD_SEARCH;
-  if (!search) return null;
+  if (!search || !search.includes("position=")) return pickedPosition();
   const value = new URLSearchParams(search).get("position");
   if (value === null || !/^\d{1,3}$/.test(value)) return null;
   const n = Number(value);

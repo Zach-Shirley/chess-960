@@ -40,3 +40,77 @@
 .c960-hint {
   color: var(--text-soft);
 }
+
+/* Home screen: start position picker. */
+.position-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.position-pick > button,
+.position-number {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text-soft, var(--text));
+  background: var(--glass, rgba(255, 255, 255, 0.06));
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.position-pick > button[aria-pressed="true"],
+.position-number.active {
+  border-color: var(--accent-bright, currentColor);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.position-number input {
+  width: 4.2em;
+  border: 0;
+  color: var(--text);
+  background: none;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.position-number:focus-within {
+  border-color: var(--accent-bright, currentColor);
+}
+
+.position-preview {
+  display: inline-flex;
+  flex-basis: 100%;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-mute);
+  font-size: 0.82rem;
+}
+
+.position-glyphs {
+  display: inline-flex;
+  gap: 1px;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-style: normal;
+  line-height: 1;
+}
+
+.position-glyphs i {
+  font-style: normal;
+}
+
+.position-error {
+  color: #ff9a9a;
+  font-weight: 600;
+}
